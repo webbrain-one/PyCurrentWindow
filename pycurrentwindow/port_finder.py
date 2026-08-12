@@ -41,7 +41,7 @@ def findDevicePort(identifier: str | None = None, wait: int = 5) -> Serial:
                 # Get response from serial
                 for _ in range(wait * 2):
                     # Listen to serial
-                    who = _serial.read(_serial.in_waiting).decode()
+                    who = _serial.read(1024).decode()
 
                     # Message received
                     if who != "":
